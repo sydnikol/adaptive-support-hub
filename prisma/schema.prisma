@@ -827,3 +827,429 @@ model UserPreferences {
   preferences String   // JSON preferences object
   updatedAt   DateTime @updatedAt
 }
+
+// ============================================
+// RELATIONSHIP & SUPPORT SYSTEMS
+// ============================================
+
+model RelationshipHandbook {
+  id            String   @id @default(cuid())
+  personName    String   // Quincy, Da'Veon, Mom, etc.
+  relationship  String   // partner, family, friend, aide, etc.
+  priority      Int      // 1 = primary, 2 = secondary, etc.
+  sections      String   // JSON array of handbook sections
+  top10         String   // JSON array of top 10 quick-glance items
+  communication String?  // preferred communication style
+  boundaries    String?  // JSON array of boundaries
+  supportNeeds  String?  // JSON array of what they can help with
+  triggerWarnings String? // JSON array of topics to avoid
+  sharedTasks   String?  // JSON array of household/care tasks
+  checkInSchedule String? // JSON schedule for regular check-ins
+  notes         String?
+  lastUpdated   DateTime @updatedAt
+  createdAt     DateTime @default(now())
+}
+
+model FreezeProtocol {
+  id          String   @id @default(cuid())
+  triggerType String   // dissociation, shutdown, overwhelm, meltdown
+  earlyWarnings String // JSON array of early warning signs
+  steps       String   // JSON array of response steps
+  safeContacts String  // JSON array of who can help (ordered)
+  dontDoList  String?  // JSON array of things NOT to do
+  recoverySteps String? // JSON array of post-freeze recovery
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model EmergencyCard {
+  id            String   @id @default(cuid())
+  cardType      String   // wallet, phone-wallpaper, lock-screen
+  version       String   // light, dark, minimal, comprehensive
+  content       String   // JSON structured emergency info
+  fileUrl       String?  // URL to generated card/wallpaper
+  lastGenerated DateTime?
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model ContactHierarchy {
+  id          String   @id @default(cuid())
+  rank        Int      // 1 = first contact, 2 = second, etc.
+  contactName String
+  relation    String
+  phone       String
+  canHelp     String   // JSON array of situations they can help with
+  callWhen    String   // JSON array of when to call them
+  doNotCall   String?  // JSON array of situations NOT to call
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ============================================
+// HERBAL & ALTERNATIVE THERAPY
+// ============================================
+
+model HerbalRemedy {
+  id              String   @id @default(cuid())
+  herbName        String
+  form            String   // tea, smoke, tincture, capsule, topical
+  primaryUse      String   // pain, anxiety, sleep, dysautonomia, etc.
+  symptoms        String   // JSON array of symptoms it helps
+  contraindications String? // JSON array of meds/conditions to avoid with
+  safetyNotes     String?
+  dosage          String?
+  preparation     String?  // how to prepare/use
+  effectiveness   Int?     // 0-10 personal rating
+  sideEffects     String?  // JSON array of experienced side effects
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  usageLogs       HerbalUsageLog[]
+}
+
+model HerbalUsageLog {
+  id          String        @id @default(cuid())
+  remedyId    String
+  remedy      HerbalRemedy  @relation(fields: [remedyId], references: [id])
+  usedAt      DateTime      @default(now())
+  dosage      String?
+  reason      String?       // why you used it
+  effectiveness Int?        // 0-10 how well it worked this time
+  sideEffects String?
+  notes       String?
+}
+
+model CBDUsage {
+  id          String   @id @default(cuid())
+  productName String
+  type        String   // flower, edible, tincture, topical
+  thcContent  String?  // e.g., "< 0.3%", "1:1", "high THC"
+  dosage      String
+  method      String   // smoke, vape, eat, sublingual, topical
+  usedAt      DateTime @default(now())
+  reason      String   // pain, anxiety, sleep, nausea, etc.
+  effectiveness Int?   // 0-10
+  sideEffects String?
+  notes       String?
+}
+
+// ============================================
+// LEGAL & ADVOCACY TOOLS
+// ============================================
+
+model LegalDocument {
+  id          String   @id @default(cuid())
+  docType     String   // disability-hearing-prep, lawyer-prep, SSI-appeal, etc.
+  title       String
+  content     String   // Markdown or JSON structured content
+  sections    String?  // JSON array of section titles
+  checklist   String?  // JSON array of preparation items
+  deadlines   String?  // JSON array of important dates
+  contacts    String?  // JSON array of relevant lawyers/advocates
+  status      String   @default("draft") // draft, in-progress, submitted, completed
+  fileUrl     String?
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SelfAdvocacyScriptEnhanced {
+  id          String   @id @default(cuid())
+  title       String
+  situation   String   // medical-gaslighting, family-boundary, friend-capacity, etc.
+  audienceType String  // doctor, therapist, social-worker, family, friend, partner
+  tone        String   // calm, firm, warm, professional, casual
+  context     String?  // when to use this script
+  script      String   // the actual script text
+  alternatives String? // JSON array of alternative phrasings
+  redFlags    String?  // JSON array of responses that mean "abort mission"
+  followUp    String?  // what to do after using this script
+  useCount    Int      @default(0)
+  lastUsed    DateTime?
+  effectiveness String? // JSON tracking of outcomes
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model DisabilityHearingPrep {
+  id              String   @id @default(cuid())
+  hearingDate     DateTime?
+  lawyer          String?
+  judgeInfo       String?  // JSON object with judge background if available
+  symptoms        String   // JSON comprehensive symptom list
+  limitations     String   // JSON array of daily limitations
+  medicalEvidence String   // JSON array of supporting docs
+  witnessInfo     String?  // JSON array of potential witnesses
+  questionsPrep   String   // JSON array of expected questions + answers
+  clothingPlan    String?  // what to wear (accessible + appropriate)
+  transportPlan   String?  // how to get there, who's driving
+  recoveryPlan    String?  // post-hearing rest and recovery
+  notes           String?
+  status          String   @default("preparing")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model DoctorVisitPrep {
+  id            String   @id @default(cuid())
+  appointmentId String?
+  doctorName    String
+  specialty     String
+  visitDate     DateTime
+  visitType     String   // new-patient, follow-up, urgent, annual
+  mainConcerns  String   // JSON array of top 3-5 concerns
+  symptoms      String   // JSON detailed symptom tracking
+  questions     String   // JSON array of questions to ask
+  meds          String   // JSON current meds to review
+  testsNeeded   String?  // JSON array of tests to request
+  docsToReview  String?  // JSON array of records to bring up
+  advocacyNotes String?  // anti-gaslighting reminders
+  outcome       String?  // JSON what actually happened
+  followUp      String?  // JSON next steps
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// ============================================
+// CONTENT CREATION & SEX WORK TOOLS
+// ============================================
+
+model ContentProject {
+  id            String   @id @default(cuid())
+  projectName   String
+  platform      String   // pornhub, fetlife, onlyfans, manyvids, etc.
+  contentType   String   // video, photo-set, live-stream, custom
+  theme         String?  // romantic, kinky, educational, etc.
+  tags          String   // JSON array of tags/keywords
+  plannedDate   DateTime?
+  shootDate     DateTime?
+  postDate      DateTime?
+  status        String   @default("idea") // idea, planned, shot, editing, posted
+  location      String?  // where filming
+  participants  String?  // JSON array of who's involved
+  outfitPlan    String?  // linked to wardrobe
+  script        String?  // scene outline or dialogue
+  safetyChecks  String?  // JSON array of safety considerations
+  boundaryNotes String?  // JSON array of limits for this shoot
+  revenue       Float?
+  analytics     String?  // JSON performance metrics
+  notes         String?
+  fileUrls      String?  // JSON array of file locations
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model PlatformStrategy {
+  id            String   @id @default(cuid())
+  platform      String   @unique // pornhub, fetlife, onlyfans, etc.
+  username      String?
+  profileUrl    String?
+  strategy      String   // JSON overall strategy notes
+  tagLibrary    String   // JSON 100+ tags organized by category
+  bestTimes     String?  // JSON when to post for max engagement
+  audienceNotes String?  // JSON what this audience wants
+  pricingGuide  String?  // JSON pricing for different content types
+  seoNotes      String?  // JSON SEO and discoverability tips
+  boundaryRules String   // JSON platform-specific boundaries
+  autoResponses String?  // JSON saved responses for common messages
+  revenueGoals  String?  // JSON monthly/weekly targets
+  analytics     String?  // JSON performance tracking
+  lastUpdated   DateTime @updatedAt
+  createdAt     DateTime @default(now())
+}
+
+model SubscriberBoundary {
+  id            String   @id @default(cuid())
+  boundaryType  String   // time, content, communication, financial
+  description   String
+  script        String   // what to say when enforcing
+  platform      String?  // if platform-specific
+  violations    String?  // JSON log of boundary violations
+  consequences  String   // JSON what happens if violated
+  exceptions    String?  // JSON rare exceptions to this boundary
+  notes         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model FilmingGuideline {
+  id              String   @id @default(cuid())
+  guidelineType   String   // autism-safe, sensory, consent, safety
+  title           String
+  description     String
+  checklist       String   // JSON array of items to check before/during/after
+  redFlags        String?  // JSON warning signs to stop
+  accommodations  String?  // JSON sensory or access needs
+  recoverySteps   String?  // JSON post-shoot self-care
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model RevenueTracker {
+  id          String   @id @default(cuid())
+  date        DateTime @default(now())
+  platform    String
+  contentId   String?  // link to ContentProject if applicable
+  amount      Float
+  type        String   // subscription, tip, ppv, custom, clip-sale
+  fees        Float?   // platform fees deducted
+  net         Float?   // actual take-home
+  notes       String?
+}
+
+// ============================================
+// ENHANCED MENTAL HEALTH TOOLS
+// ============================================
+
+model MentalHealthIdea {
+  id          String   @id @default(cuid())
+  category    String   // coping, grounding, distraction, processing, rest
+  title       String
+  description String
+  steps       String?  // JSON array of steps
+  spoonCost   Int?     // 1-10
+  whenToUse   String?  // JSON situations this helps with
+  effectiveness Int?   // 0-10 personal rating
+  lastUsed    DateTime?
+  useCount    Int      @default(0)
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model PacingTemplate {
+  id          String   @id @default(cuid())
+  name        String
+  activityType String  // work, social, creative, errands, etc.
+  baseSpoons  Int      // estimated spoon cost
+  workTime    Int      // minutes of activity
+  restTime    Int      // minutes of rest after
+  modifications String? // JSON how to adapt for different energy levels
+  warnings    String?  // JSON signs you're overdoing it
+  recoveryPlan String? // JSON what to do if you crash
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model HumorLog {
+  id          String   @id @default(cuid())
+  title       String
+  category    String   // comedy-special, sitcom, sketch, meme, joke
+  source      String?  // comedian, show, platform
+  description String?
+  why         String?  // why this is funny/helpful
+  spoonCost   Int?     // energy to consume it
+  accessibility String? // captions, audio-description, etc.
+  rating      Int?     // 1-10
+  tags        String?  // JSON array
+  url         String?
+  createdAt   DateTime @default(now())
+}
+
+// ============================================
+// SYMPTOM & CONDITION TRACKING (Enhanced)
+// ============================================
+
+model hEDSSymptom {
+  id          String   @id @default(cuid())
+  symptomName String
+  category    String   // joint, skin, digestive, cardiac, etc.
+  severity    Int      // 0-10
+  frequency   String   // constant, daily, weekly, occasional
+  triggers    String?  // JSON array
+  management  String?  // JSON array of what helps
+  impact      String?  // how it affects daily life
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  logs        SymptomLog[]
+}
+
+model SymptomLog {
+  id         String      @id @default(cuid())
+  symptomId  String
+  symptom    hEDSSymptom @relation(fields: [symptomId], references: [id])
+  severity   Int         // 0-10 for this instance
+  duration   Int?        // minutes or hours
+  triggers   String?     // what caused it this time
+  relief     String?     // what helped this time
+  timestamp  DateTime    @default(now())
+  notes      String?
+}
+
+// ============================================
+// WEEKLY PARTNER CHECK-IN SYSTEM
+// ============================================
+
+model PartnerCheckIn {
+  id            String   @id @default(cuid())
+  partnerName   String   // Quincy, Da'Veon, etc.
+  weekStart     DateTime
+  emotionalState String? // how they're feeling
+  supportNeeded String?  // JSON what they need this week
+  supportGiven  String?  // JSON what you need from them
+  qualityTime   String?  // JSON planned time together
+  concerns      String?  // JSON any issues to address
+  wins          String?  // JSON celebrating good moments
+  nextSteps     String?  // JSON action items
+  completed     Boolean  @default(false)
+  notes         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// ============================================
+// OFFEND-O-METER (Enhanced)
+// ============================================
+
+model OffenseLog {
+  id          String   @id @default(cuid())
+  timestamp   DateTime @default(now())
+  situation   String   // what happened
+  offenseLevel Int     // 0-10
+  category    String   // microaggression, ableism, racism, queerphobia, etc.
+  people      String?  // JSON who was involved
+  response    String?  // what you said/did
+  shouldHave  String?  // what you wish you'd said/done
+  processing  String?  // reflection notes
+  resolved    Boolean  @default(false)
+  socialEnergy Int?    // spoons cost of this interaction
+  tags        String?  // JSON array
+  followUp    String?  // any action needed
+}
+
+// ============================================
+// EXPORT & BACKUP TOOLS
+// ============================================
+
+model DataExport {
+  id          String   @id @default(cuid())
+  exportType  String   // full-backup, health-only, creative-only, etc.
+  format      String   // json, csv, pdf
+  fileUrl     String
+  fileSize    Int?
+  recordCount Int?
+  dateRange   String?  // JSON start/end dates for filtered exports
+  exportedAt  DateTime @default(now())
+  expiresAt   DateTime? // auto-delete after X days
+}
+
+model AutoBackup {
+  id          String   @id @default(cuid())
+  frequency   String   // daily, weekly, monthly
+  backupType  String   // full, incremental
+  destination String   // local, cloud-service
+  lastBackup  DateTime?
+  nextBackup  DateTime?
+  status      String   @default("active")
+  fileUrl     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

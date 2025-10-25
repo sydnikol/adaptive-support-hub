@@ -9,10 +9,16 @@ KolHub OS is a comprehensive, chronic illness-aware support system designed to h
 ### 1. Health & Body Systems
 - **Body Weather Tracker**: Monitor pain (0-10), energy levels, mood, and available spoons
 - **Medication Management**: Track medications with MTX skip logic and reminders
+- **hEDS Symptom Tracker**: Comprehensive symptom tracking by category with severity, frequency, and trigger logging
 - **Vitals Monitoring**: Record BP, HR, O₂ saturation with threshold alerts
 - **Hydration Tracking**: Monitor water and sodium intake (4000mg/day goal)
 - **Emergency Profile**: Lock-screen ready medical information
+- **Emergency Card Generator**: Create wallet cards and phone wallpapers (light, dark, minimal, comprehensive versions)
 - **Appointment Scheduler**: Medical appointments with prep questions
+- **Doctor Visit Prep Tool**: Comprehensive prep with anti-gaslighting reminders, questions to ask, and outcome tracking
+- **Disability Hearing Prep**: Full preparation system for disability hearings with lawyer coordination and recovery planning
+- **Herbal & Alternative Therapy Tracker**: Track herbal smoke/tea, CBD/weed usage with safety notes and interaction warnings
+- **Pacing Templates**: Activity-specific pacing guides with work/rest ratios and crash prevention
 
 ### 2. Daily Life & Routines
 - **Morning/Midday/Night Routines**: Structured daily rhythms
@@ -42,11 +48,15 @@ KolHub OS is a comprehensive, chronic illness-aware support system designed to h
 - **Creative Vault**: Archive writing, sewing, photography, and more
 
 ### 6. Social & Emotional
-- **Self-Advocacy Scripts**: For medical, family, systems, and community contexts
-- **Support Handbooks**: Audience-specific guides
-- **Offend-O-Meter**: Track social energy expenditure
+- **Self-Advocacy Scripts (100+)**: Enhanced scripts for medical gaslighting, family boundaries, friend capacity, and more
+- **Relationship Handbooks**: Personalized handbooks for Quincy, Da'Veon, Mom, Best Friends, Home Health Aide, Social Workers, and Community
+- **Quick-Glance Master Guide**: Top 10 items for each person in your care circle
+- **Offend-O-Meter Enhanced**: Detailed offense logging with microaggression tracking, social energy cost, and resolution status
 - **Breathwork & Spiritual Care**: Grounding practices
 - **Care Circle Management**: Role-based access control
+- **Weekly Partner Check-In System**: Structured check-ins with emotional state, support needs, and quality time planning
+- **Freeze Protocol System**: Dissociation, shutdown, and overwhelm response protocols
+- **Contact Hierarchy**: Ordered emergency contact system (Quincy → Da'Veon → Mom)
 
 ### 7. Learning & Growth
 - **300+ Learning Prompts**: Language, history, activism, and more
@@ -88,11 +98,42 @@ KolHub OS is a comprehensive, chronic illness-aware support system designed to h
 - **250+ Personal Automations**: Custom workflow triggers
 - **Weather-Triggered Alerts**: Condition-based notifications
 
+### 13. Content Creation & Sex Work Tools
+- **Content Project Manager**: Track video/photo projects across Pornhub, Fetlife, OnlyFans, ManyVids, etc.
+- **Platform Strategy Docs**: 100+ tag libraries, best posting times, audience notes, SEO optimization
+- **Filming Guidelines**: Autism-safe filming protocols with sensory accommodations and recovery steps
+- **Subscriber Boundary Scripts**: Pre-written responses for boundary enforcement
+- **Revenue Tracker**: Track income by platform, content type, with fees and net calculations
+- **Soft-Romantic Content Planning**: Specialized planning for romantic/intimate content
+- **Safety Checklists**: Before/during/after filming safety protocols
+- **Marketing Templates**: Ready-to-use templates for every major platform
+
+### 14. Mental Health & Wellness Tools
+- **250+ Mental Health Ideas**: Coping, grounding, distraction, processing, and rest strategies
+- **Pacing Templates**: Chronic illness-aware activity/rest ratios with crash prevention
+- **Humor Log**: Track comedy specials, shows, memes that help with survival
+- **Mindfulness Prompts**: Adapted for chronic illness and disability
+- **Mental Load Scripts**: Conversations about capacity with partners and support network
+
+### 15. Legal & Advocacy Support
+- **Legal Document Builder**: Disability hearing prep, lawyer coordination, SSI appeals
+- **Self-Advocacy Script Library (100+)**: Situation-specific scripts with alternative phrasings
+- **Anti-Gaslighting Phrase Bank**: Responses for medical/family/system gaslighting
+- **Disability Hearing Coordinator**: Full prep with witness info, clothing plan, transport, and recovery
+- **Accessible Language Converter**: Professional documents in accessible formats
+
+### 16. Data Management & Privacy
+- **Data Export Tools**: Full backup or filtered exports (health-only, creative-only, etc.) in JSON, CSV, or PDF
+- **Auto-Backup System**: Scheduled local or cloud backups (daily, weekly, monthly)
+- **Care Circle Access Controls**: Granular permissions for who sees what
+- **Right to Delete**: Complete data removal anytime
+
 ### Evolution Log System
 - **Auto-Generated Changelog**: Track all feature additions
 - **Taste Profile Evolution**: Monitor aesthetic preference shifts
 - **Health Pattern Recognition**: AI-detected trends and correlations
 - **Creative Output Analytics**: Track what you create, when, and why
+- **Living Documentation**: EVOLUTION.md file that updates with each change
 
 ## Technology Stack
 

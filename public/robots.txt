@@ -1,0 +1,3 @@
+# KolHub OS - Private personal system
+User-agent: *
+Disallow: /

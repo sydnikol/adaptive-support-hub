@@ -1,0 +1,829 @@
+// KolHub OS - Comprehensive Database Schema
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// 1. HEALTH & BODY SYSTEMS
+// ============================================
+
+model BodyWeather {
+  id          String   @id @default(cuid())
+  timestamp   DateTime @default(now())
+  painLevel   Int      // 0-10 scale
+  energyLevel Int      // 0-10 scale (spoons)
+  mood        String
+  notes       String?
+  triggers    String?  // JSON array of trigger tags
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Medication {
+  id              String             @id @default(cuid())
+  name            String
+  dosage          String
+  frequency       String
+  timeOfDay       String?           // morning, afternoon, evening, night
+  isMTX           Boolean           @default(false)
+  skipLogic       String?           // JSON rules for MTX skip logic
+  notes           String?
+  active          Boolean           @default(true)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  medicationLogs  MedicationLog[]
+}
+
+model MedicationLog {
+  id            String      @id @default(cuid())
+  medicationId  String
+  medication    Medication  @relation(fields: [medicationId], references: [id])
+  takenAt       DateTime    @default(now())
+  skipped       Boolean     @default(false)
+  skipReason    String?
+  sideEffects   String?
+  createdAt     DateTime    @default(now())
+}
+
+model VitalsReading {
+  id                String   @id @default(cuid())
+  timestamp         DateTime @default(now())
+  bloodPressureSys  Int?
+  bloodPressureDia  Int?
+  heartRate         Int?
+  oxygenSaturation  Int?
+  temperature       Float?
+  weight            Float?
+  notes             String?
+  flagged           Boolean  @default(false)
+  createdAt         DateTime @default(now())
+}
+
+model HydrationLog {
+  id         String   @id @default(cuid())
+  timestamp  DateTime @default(now())
+  amountOz   Float
+  sodiumMg   Float?   // Sodium tracking
+  type       String?  // water, electrolyte, etc.
+  createdAt  DateTime @default(now())
+}
+
+model EmergencyProfile {
+  id                String   @id @default(cuid())
+  fullName          String
+  dateOfBirth       DateTime
+  bloodType         String?
+  allergies         String   // JSON array
+  medications       String   // JSON array
+  conditions        String   // JSON array
+  emergencyContacts String   // JSON array of {name, phone, relation}
+  doctors           String   // JSON array of {name, specialty, phone}
+  dnrStatus         String?
+  medicalNotes      String?
+  updatedAt         DateTime @updatedAt
+}
+
+model Appointment {
+  id            String   @id @default(cuid())
+  title         String
+  provider      String
+  location      String?
+  appointmentDate DateTime
+  duration      Int?     // minutes
+  type          String   // medical, therapy, dental, etc.
+  prepQuestions String?  // JSON array
+  notes         String?
+  completed     Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// ============================================
+// 2. DAILY LIFE & ROUTINES
+// ============================================
+
+model Routine {
+  id           String        @id @default(cuid())
+  name         String
+  timeOfDay    String        // morning, midday, night
+  steps        String        // JSON array of steps
+  spotifyLink  String?
+  autoTrigger  String?       // time trigger (e.g., "22:30" for 10:30 PM)
+  enabled      Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  routineLogs  RoutineLog[]
+}
+
+model RoutineLog {
+  id           String   @id @default(cuid())
+  routineId    String
+  routine      Routine  @relation(fields: [routineId], references: [id])
+  completedAt  DateTime @default(now())
+  skippedSteps String?  // JSON array of skipped step indices
+  notes        String?
+  spoonsCost   Int?     // How many spoons it took
+}
+
+model Task {
+  id              String   @id @default(cuid())
+  title           String
+  description     String?
+  category        String   // chore, ritual, pet-care, etc.
+  priority        String   // low, medium, high
+  estimatedSpoons Int?
+  dueDate         DateTime?
+  recurringPattern String? // JSON for recurrence rules
+  assignedTo      String?  // for shared tasks
+  completed       Boolean  @default(false)
+  completedAt     DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model PetCare {
+  id          String   @id @default(cuid())
+  petName     String
+  taskType    String   // feeding, medication, walk, play, etc.
+  scheduledAt DateTime
+  completed   Boolean  @default(false)
+  completedAt DateTime?
+  notes       String?
+  createdAt   DateTime @default(now())
+}
+
+model LowSpoonMode {
+  id          String   @id @default(cuid())
+  isActive    Boolean  @default(false)
+  startedAt   DateTime?
+  endedAt     DateTime?
+  reason      String?
+  simplifications String? // JSON array of UI simplifications active
+  createdAt   DateTime @default(now())
+}
+
+// ============================================
+// 3. WARDROBE & FASHION
+// ============================================
+
+model WardrobeItem {
+  id              String   @id @default(cuid())
+  name            String
+  category        String   // top, bottom, dress, outerwear, shoes, accessories
+  subCategory     String?
+  colors          String   // JSON array
+  sensoryRating   Int      // 1-10, how comfortable
+  edsRating       Int      // 1-10, EDS-friendly rating
+  imageUrl        String?
+  brand           String?
+  size            String?
+  notes           String?
+  isBackup        Boolean  @default(false)
+  tags            String?  // JSON array (formal, casual, comfy, etc.)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  wearLogs        WearLog[]
+  outfitItems     OutfitItem[]
+}
+
+model Outfit {
+  id           String       @id @default(cuid())
+  name         String
+  occasion     String?
+  weatherMin   Int?         // min temp
+  weatherMax   Int?         // max temp
+  comfortRating Int?
+  photoUrl     String?
+  notes        String?
+  isBackup     Boolean      @default(false)
+  partnerSync  Boolean      @default(false)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  items        OutfitItem[]
+  wearLogs     WearLog[]
+}
+
+model OutfitItem {
+  id          String        @id @default(cuid())
+  outfitId    String
+  outfit      Outfit        @relation(fields: [outfitId], references: [id])
+  itemId      String
+  item        WardrobeItem  @relation(fields: [itemId], references: [id])
+  layer       Int?          // layering order
+}
+
+model WearLog {
+  id              String        @id @default(cuid())
+  outfitId        String?
+  outfit          Outfit?       @relation(fields: [outfitId], references: [id])
+  itemId          String?
+  item            WardrobeItem? @relation(fields: [itemId], references: [id])
+  wornAt          DateTime      @default(now())
+  comfortRating   Int?
+  duration        Int?          // hours worn
+  issues          String?       // sensory issues, pain, etc.
+  weather         String?
+  notes           String?
+}
+
+// ============================================
+// 4. NUTRITION & NOURISHMENT
+// ============================================
+
+model MealPreference {
+  id          String   @id @default(cuid())
+  name        String
+  category    String   // breakfast, lunch, dinner, snack
+  ingredients String   // JSON array
+  prepTime    Int?     // minutes
+  cost        String   // budget-friendly, moderate, splurge
+  isLeftover  Boolean  @default(false)
+  tags        String?  // JSON array (quick, comfort, protein-rich, etc.)
+  recipe      String?
+  imageUrl    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model PantryItem {
+  id          String   @id @default(cuid())
+  name        String
+  category    String   // produce, protein, grains, etc.
+  quantity    Float
+  unit        String
+  location    String?  // fridge, pantry, freezer
+  expiresAt   DateTime?
+  purchasedAt DateTime?
+  cost        Float?
+  reorderLevel Float?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model GroceryList {
+  id          String         @id @default(cuid())
+  name        String
+  shared      Boolean        @default(false)
+  sharedWith  String?        // JSON array of care circle member IDs
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  items       GroceryItem[]
+}
+
+model GroceryItem {
+  id           String       @id @default(cuid())
+  listId       String
+  list         GroceryList  @relation(fields: [listId], references: [id])
+  name         String
+  quantity     Float
+  unit         String
+  category     String?
+  priority     String?
+  purchased    Boolean      @default(false)
+  purchasedAt  DateTime?
+  cost         Float?
+  notes        String?
+}
+
+model NourishGuide {
+  id          String   @id @default(cuid())
+  weekStart   DateTime
+  weekEnd     DateTime
+  plan        String   // JSON meal plan for the week
+  budget      Float?
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ============================================
+// 5. CREATIVE SYSTEMS
+// ============================================
+
+model ArtIdea {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  medium      String   // digital, traditional, photography, etc.
+  tags        String?  // JSON array
+  inspiration String?
+  completed   Boolean  @default(false)
+  completedAt DateTime?
+  fileUrl     String?
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model CreativeWork {
+  id          String   @id @default(cuid())
+  title       String
+  type        String   // photography, writing, sewing, art, video, etc.
+  description String?
+  fileUrl     String?
+  thumbnailUrl String?
+  tags        String?  // JSON array
+  createdOn   DateTime
+  mood        String?
+  spoonsCost  Int?
+  notes       String?
+  visibility  String   @default("private") // private, care-circle, public
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model MakeupRoutine {
+  id          String   @id @default(cuid())
+  name        String
+  occasion    String?
+  steps       String   // JSON array
+  products    String   // JSON array
+  duration    Int?     // minutes
+  spoonsCost  Int?
+  imageUrl    String?
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model WallpaperTemplate {
+  id          String   @id @default(cuid())
+  name        String
+  theme       String   // dark-velvet, modern-noir, gothic-grimoire, etc.
+  fileUrl     String
+  thumbnailUrl String?
+  tags        String?  // JSON array
+  isFavorite  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+// ============================================
+// 6. SOCIAL & EMOTIONAL
+// ============================================
+
+model AdvocacyScript {
+  id          String   @id @default(cuid())
+  title       String
+  context     String   // medical, family, systems, community
+  script      String
+  tips        String?
+  tags        String?  // JSON array
+  useCount    Int      @default(0)
+  lastUsed    DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SupportHandbook {
+  id          String   @id @default(cuid())
+  audienceType String  // family, friends, medical, coworkers, etc.
+  content     String   // Markdown content
+  version     Int      @default(1)
+  published   Boolean  @default(false)
+  publishedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model OffendOMeter {
+  id          String   @id @default(cuid())
+  timestamp   DateTime @default(now())
+  socialEnergy Int     // 0-10 scale
+  interaction String?  // type of interaction
+  people      String?  // JSON array
+  recovery    Int?     // recovery spoons needed
+  notes       String?
+}
+
+model BreathworkSession {
+  id          String   @id @default(cuid())
+  technique   String
+  duration    Int      // minutes
+  timestamp   DateTime @default(now())
+  beforeMood  Int?     // 0-10
+  afterMood   Int?     // 0-10
+  notes       String?
+}
+
+model CareCircleMember {
+  id          String   @id @default(cuid())
+  name        String
+  relation    String
+  role        String   // primary support, medical advocate, practical help, etc.
+  accessLevel String   // full, health-only, schedule-only, emergency-only
+  contact     String   // JSON {phone, email, etc.}
+  notes       String?
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ============================================
+// 7. LEARNING & GROWTH
+// ============================================
+
+model LearningPrompt {
+  id          String   @id @default(cuid())
+  category    String   // language, history, activism, science, etc.
+  prompt      String
+  difficulty  String?  // beginner, intermediate, advanced
+  completed   Boolean  @default(false)
+  completedAt DateTime?
+  notes       String?
+  resources   String?  // JSON array
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model TimeTravelRoom {
+  id          String   @id @default(cuid())
+  era         String
+  location    String
+  description String
+  npcs        String?  // JSON array of characters
+  activities  String?  // JSON array
+  visited     Boolean  @default(false)
+  visitCount  Int      @default(0)
+  lastVisited DateTime?
+  notes       String?
+  createdAt   DateTime @default(now())
+}
+
+model BoardGame {
+  id          String   @id @default(cuid())
+  title       String
+  publisher   String?
+  players     String   // e.g., "1-4"
+  playtime    Int?     // minutes
+  soloMode    Boolean  @default(false)
+  remotePlay  Boolean  @default(false)
+  complexity  Int?     // 1-5
+  owned       Boolean  @default(true)
+  imageUrl    String?
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model DnDIdea {
+  id          String   @id @default(cuid())
+  category    String   // character, quest, npc, location, item, etc.
+  title       String
+  description String
+  used        Boolean  @default(false)
+  usedAt      DateTime?
+  notes       String?
+  tags        String?  // JSON array
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ============================================
+// 8. FINANCIAL SYSTEMS
+// ============================================
+
+model PassiveIncomeIdea {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  category    String   // digital, creative, licensing, etc.
+  effort      String   // low, medium, high
+  potential   String   // low, medium, high
+  investment  Float?
+  status      String   @default("idea") // idea, researching, started, active, paused, retired
+  resources   String?  // JSON array
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Budget {
+  id          String        @id @default(cuid())
+  period      String        // weekly, monthly
+  startDate   DateTime
+  endDate     DateTime
+  totalBudget Float
+  categories  String        // JSON object {category: amount}
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  expenses    Expense[]
+}
+
+model Expense {
+  id          String   @id @default(cuid())
+  budgetId    String?
+  budget      Budget?  @relation(fields: [budgetId], references: [id])
+  date        DateTime @default(now())
+  amount      Float
+  category    String
+  description String?
+  vendor      String?
+  necessary   Boolean  @default(true)
+  notes       String?
+  createdAt   DateTime @default(now())
+}
+
+model Bill {
+  id          String   @id @default(cuid())
+  name        String
+  amount      Float
+  dueDate     DateTime
+  recurring   Boolean  @default(true)
+  frequency   String?  // monthly, weekly, etc.
+  autoPayment Boolean  @default(false)
+  paid        Boolean  @default(false)
+  paidAt      DateTime?
+  category    String?  // utilities, subscriptions, etc.
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ProjectBudget {
+  id          String   @id @default(cuid())
+  projectName String
+  totalBudget Float
+  spent       Float    @default(0)
+  categories  String   // JSON object
+  startDate   DateTime
+  endDate     DateTime?
+  status      String   @default("active") // active, completed, on-hold
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ============================================
+// 9. ACTIVISM & COMMUNITY
+// ============================================
+
+model Activist {
+  id          String   @id @default(cuid())
+  name        String
+  focus       String   // JSON array (disability, racial justice, etc.)
+  bio         String?
+  socialMedia String?  // JSON object
+  website     String?
+  resources   String?  // JSON array
+  tags        String?  // JSON array
+  featured    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model CommunityProject {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  type        String   // mutual aid, advocacy, education, etc.
+  status      String   @default("active") // active, planning, completed, paused
+  organizers  String?  // JSON array
+  contact     String?
+  meetingSchedule String?
+  resources   String?  // JSON array
+  impact      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model CouncilMember {
+  id          String   @id @default(cuid())
+  name        String
+  position    String
+  district    String?
+  email       String?
+  phone       String?
+  office      String?
+  party       String?
+  termStart   DateTime?
+  termEnd     DateTime?
+  issues      String?  // JSON array
+  voting      String?  // JSON array of voting records
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ImpactLog {
+  id          String   @id @default(cuid())
+  date        DateTime @default(now())
+  action      String
+  type        String   // donation, volunteer, advocacy, education, etc.
+  hours       Float?
+  people      Int?     // people reached/helped
+  description String?
+  outcome     String?
+  feelings    String?
+  tags        String?  // JSON array
+  createdAt   DateTime @default(now())
+}
+
+// ============================================
+// 10. AI COMPANION (ChronoMuse)
+// ============================================
+
+model ChronoMuseConversation {
+  id          String                @id @default(cuid())
+  mode        String                // comfort, creative, archivist, technologist, activist, rest
+  startedAt   DateTime              @default(now())
+  endedAt     DateTime?
+  mood        String?               // user mood at start
+  context     String?               // JSON context data
+  summary     String?
+  createdAt   DateTime              @default(now())
+  messages    ChronoMuseMessage[]
+}
+
+model ChronoMuseMessage {
+  id              String                   @id @default(cuid())
+  conversationId  String
+  conversation    ChronoMuseConversation   @relation(fields: [conversationId], references: [id])
+  role            String                   // user, assistant
+  content         String
+  emotion         String?                  // detected/expressed emotion
+  timestamp       DateTime                 @default(now())
+}
+
+model TasteProfile {
+  id          String   @id @default(cuid())
+  category    String   // aesthetic, music, art, fashion, etc.
+  preference  String
+  strength    Int      // 1-10 how strong this preference is
+  examples    String?  // JSON array
+  evolvedFrom String?  // previous preference ID
+  learnedAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ============================================
+// 11. AESTHETIC & THEME ENGINE
+// ============================================
+
+model Theme {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  displayName String
+  baseTheme   String   // dark-velvet, modern-noir, gothic-grimoire
+  colors      String   // JSON color palette
+  fonts       String   // JSON font settings
+  spacing     String?  // JSON spacing rules
+  effects     String?  // JSON (mood lighting, animations, etc.)
+  isActive    Boolean  @default(false)
+  isDefault   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Sigil {
+  id          String   @id @default(cuid())
+  name        String
+  purpose     String
+  imageUrl    String
+  placement   String?  // header, footer, watermark, etc.
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+}
+
+model MoodLighting {
+  id          String   @id @default(cuid())
+  name        String
+  trigger     String   // time-of-day, mood, activity, manual
+  colors      String   // JSON color scheme
+  intensity   Int      // 1-10
+  animation   String?  // subtle, pulse, shift, static
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ============================================
+// 12. AUTOMATION & INTEGRATION
+// ============================================
+
+model Automation {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  trigger     String   // JSON trigger conditions
+  action      String   // JSON action to perform
+  enabled     Boolean  @default(true)
+  lastRun     DateTime?
+  runCount    Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SpotifyControl {
+  id          String   @id @default(cuid())
+  playlistId  String
+  playlistName String
+  trigger     String   // time, routine, mood, manual
+  triggerValue String? // e.g., "22:30" for time trigger
+  enabled     Boolean  @default(true)
+  lastPlayed  DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Integration {
+  id          String   @id @default(cuid())
+  service     String   // google-docs, google-sheets, notion, weather, etc.
+  config      String   // JSON configuration
+  credentials String?  // encrypted credentials
+  enabled     Boolean  @default(true)
+  lastSync    DateTime?
+  syncStatus  String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model WeatherAlert {
+  id          String   @id @default(cuid())
+  condition   String   // rain, snow, extreme-heat, etc.
+  threshold   String?  // threshold values
+  action      String   // notification, automation trigger, etc.
+  enabled     Boolean  @default(true)
+  lastTriggered DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// ============================================
+// EVOLUTION LOG SYSTEM
+// ============================================
+
+model ChangeLog {
+  id          String   @id @default(cuid())
+  version     String
+  category    String   // feature, bugfix, enhancement, system
+  title       String
+  description String
+  impact      String?  // low, medium, high
+  timestamp   DateTime @default(now())
+  tags        String?  // JSON array
+}
+
+model TasteEvolution {
+  id          String   @id @default(cuid())
+  category    String
+  fromValue   String
+  toValue     String
+  confidence  Float    // 0-1 how confident the shift is
+  examples    String?  // JSON array
+  detectedAt  DateTime @default(now())
+  notes       String?
+}
+
+model HealthPattern {
+  id          String   @id @default(cuid())
+  patternType String   // pain-spike, energy-crash, mood-correlation, etc.
+  description String
+  frequency   String?  // daily, weekly, monthly
+  triggers    String?  // JSON array
+  correlations String? // JSON object
+  confidence  Float    // 0-1
+  firstDetected DateTime @default(now())
+  lastOccurred DateTime?
+  occurrenceCount Int  @default(1)
+  aiAnalysis  String?
+  actionable  Boolean  @default(false)
+  actions     String?  // JSON array of suggested actions
+}
+
+model CreativeAnalytics {
+  id          String   @id @default(cuid())
+  period      String   // daily, weekly, monthly, yearly
+  startDate   DateTime
+  endDate     DateTime
+  workCount   Int
+  mediums     String   // JSON object {medium: count}
+  avgSpoons   Float?
+  moodTrends  String?  // JSON analysis
+  peakTimes   String?  // JSON times of day/week
+  themes      String?  // JSON recurring themes
+  generatedAt DateTime @default(now())
+}
+
+// ============================================
+// SYSTEM SETTINGS
+// ============================================
+
+model SystemSettings {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       String   // JSON value
+  category    String   // ui, notifications, accessibility, etc.
+  updatedAt   DateTime @updatedAt
+}
+
+model UserPreferences {
+  id          String   @id @default(cuid())
+  category    String
+  preferences String   // JSON preferences object
+  updatedAt   DateTime @updatedAt
+}

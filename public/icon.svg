@@ -1,0 +1,35 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="512" height="512" fill="#1a111f" rx="64"/>
+
+  <!-- Dark Velvet gradient background -->
+  <defs>
+    <linearGradient id="velvetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#735885;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4d3756;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main icon - stylized K with sparkle -->
+  <g transform="translate(256, 256)">
+    <!-- K letter -->
+    <path d="M -60 -120 L -60 120 L -20 120 L -20 20 L 40 120 L 90 120 L 20 10 L 90 -120 L 40 -120 L -20 -20 L -20 -120 Z"
+          fill="url(#velvetGrad)" stroke="#d4af37" stroke-width="3"/>
+
+    <!-- Sparkle/star accent -->
+    <g transform="translate(80, -80)">
+      <path d="M 0 -20 L 5 -5 L 20 0 L 5 5 L 0 20 L -5 5 L -20 0 L -5 -5 Z"
+            fill="#d4af37" opacity="0.9"/>
+      <circle cx="0" cy="0" r="3" fill="#ffffff"/>
+    </g>
+
+    <!-- Secondary sparkle -->
+    <g transform="translate(-70, 90)">
+      <path d="M 0 -12 L 3 -3 L 12 0 L 3 3 L 0 12 L -3 3 L -12 0 L -3 -3 Z"
+            fill="#735885" opacity="0.7"/>
+    </g>
+  </g>
+
+  <!-- Bottom accent line -->
+  <rect x="64" y="450" width="384" height="4" fill="#735885" opacity="0.5" rx="2"/>
+</svg>

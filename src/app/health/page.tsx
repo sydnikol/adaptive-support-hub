@@ -1,3 +1,6 @@
+'use client'
+
+import { useEffect } from 'react'
 import { DashboardGrid } from '@/components/dashboard/dashboard-grid'
 import { BodyWeatherCard } from '@/components/health/body-weather-card'
 import { SpoonTrackerCard } from '@/components/health/spoon-tracker-card'
@@ -5,8 +8,12 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Heart, Pill, Activity, Droplets, AlertCircle, Calendar } from 'lucide-react'
 import Link from 'next/link'
+import { trackFeatureUsage } from '@/lib/evolving-ui'
 
 export default function HealthPage() {
+  useEffect(() => {
+    trackFeatureUsage('health-hub', 'Health Hub', 'health', 3)
+  }, [])
   const healthModules = [
     {
       title: 'Body Weather',

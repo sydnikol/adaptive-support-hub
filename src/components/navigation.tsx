@@ -19,7 +19,8 @@ import {
   Zap,
   Moon,
   Sun,
-  Flame
+  Flame,
+  Smartphone
 } from 'lucide-react'
 import { Button } from './ui/button'
 
@@ -35,6 +36,7 @@ const navItems = [
   { href: '/financial', label: 'Financial', icon: DollarSign },
   { href: '/activism', label: 'Activism', icon: Megaphone },
   { href: '/chronomuse', label: 'ChronoMuse', icon: Sparkles },
+  { href: '/integrations', label: 'Integrations', icon: Smartphone },
   { href: '/settings', label: 'Settings', icon: Settings },
 ]
 

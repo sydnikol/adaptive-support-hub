@@ -706,16 +706,22 @@ model MoodLighting {
 // ============================================
 
 model Automation {
-  id          String   @id @default(cuid())
-  name        String
-  description String?
-  trigger     String   // JSON trigger conditions
-  action      String   // JSON action to perform
-  enabled     Boolean  @default(true)
-  lastRun     DateTime?
-  runCount    Int      @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id              String              @id @default(cuid())
+  name            String
+  description     String?
+  category        String              @default("general") // lighting, climate, music, reminder, routine, etc.
+  platform        String              @default("google-home") // google-home, spotify, ifttt, etc.
+  trigger         String              // JSON trigger conditions
+  action          String              // JSON action to perform
+  enabled         Boolean             @default(true)
+  autoSuggested   Boolean             @default(false) // if AI suggested based on behavior
+  energyContext   String?             // low, medium, high - when this automation should run
+  lastRun         DateTime?
+  runCount        Int                 @default(0)
+  effectiveness   Int?                // 1-5 rating from user
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  executions      AutomationExecution[]
 }
 
 model SpotifyControl {
@@ -751,6 +757,57 @@ model WeatherAlert {
   lastTriggered DateTime?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+model AutomationExecution {
+  id              String         @id @default(cuid())
+  automationId    String
+  automation      Automation     @relation(fields: [automationId], references: [id], onDelete: Cascade)
+  executedAt      DateTime       @default(now())
+  success         Boolean        @default(true)
+  error           String?
+  triggerType     String         // manual, scheduled, behavior-triggered
+  contextData     String?        // JSON snapshot of conditions when run
+}
+
+model AutomationSuggestion {
+  id              String         @id @default(cuid())
+  name            String
+  description     String
+  category        String
+  platform        String
+  trigger         String         // JSON
+  action          String         // JSON actions
+  confidence      Float          // 0-1 how confident AI is this would be useful
+  basedOn         String         // JSON array of behavior patterns that led to suggestion
+  frequency       String         // how often user does this manually
+  potentialBenefit String        // why this would help
+  status          String         @default("suggested") // suggested, accepted, dismissed
+  suggestedAt     DateTime       @default(now())
+  reviewedAt      DateTime?
+}
+
+model GoogleHomeDevice {
+  id              String         @id @default(cuid())
+  name            String
+  deviceType      String         // speaker, display, light, thermostat, etc.
+  room            String?
+  capabilities    String         // JSON array
+  connected       Boolean        @default(false)
+  lastSynced      DateTime?
+  createdAt       DateTime       @default(now())
+}
+
+model BehaviorPattern {
+  id              String         @id @default(cuid())
+  pattern         String         // e.g., "dims lights at 8pm on low energy days"
+  category        String         // lighting, music, routine, etc.
+  frequency       Int            // times observed
+  confidence      Float          // 0-1 how consistent
+  contextData     String         // JSON: energy levels, time of day, pain levels, etc.
+  automationCreated Boolean      @default(false)
+  detectedAt      DateTime       @default(now())
+  lastObserved    DateTime       @updatedAt
 }
 
 // ============================================
@@ -1252,4 +1309,373 @@ model AutoBackup {
   fileUrl     String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+// ============================================
+// RESUME BUILDER & CAREER DEVELOPMENT
+// ============================================
+
+model ResumeProfile {
+  id            String              @id @default(cuid())
+  fullName      String
+  email         String
+  phone         String?
+  location      String?
+  website       String?
+  summary       String?             // professional summary
+  objective     String?
+  linkedIn      String?
+  github        String?
+  portfolio     String?
+  lastUpdated   DateTime            @updatedAt
+  createdAt     DateTime            @default(now())
+  skills        ResumeSkill[]
+  experiences   WorkExperience[]
+  education     Education[]
+  achievements  Achievement[]
+  projects      ResumeProject[]
+  certifications Certification[]
+}
+
+model ResumeSkill {
+  id              String         @id @default(cuid())
+  profileId       String
+  profile         ResumeProfile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  skillName       String
+  category        String         // technical, soft, creative, language, etc.
+  proficiency     String         // beginner, intermediate, advanced, expert
+  yearsExperience Int?
+  verified        Boolean        @default(false)
+  endorsements    Int            @default(0)
+  addedFrom       String?        // auto-detected from project, manually added, etc.
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}
+
+model WorkExperience {
+  id              String         @id @default(cuid())
+  profileId       String
+  profile         ResumeProfile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  company         String
+  position        String
+  startDate       DateTime
+  endDate         DateTime?
+  current         Boolean        @default(false)
+  description     String?
+  achievements    String?        // JSON array of bullet points
+  skills          String?        // JSON array of skills used
+  location        String?
+  remote          Boolean        @default(false)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}
+
+model Education {
+  id              String         @id @default(cuid())
+  profileId       String
+  profile         ResumeProfile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  institution     String
+  degree          String         // high school, associate, bachelor, master, phd, etc.
+  field           String?        // major/field of study
+  startDate       DateTime?
+  endDate         DateTime?
+  current         Boolean        @default(false)
+  gpa             Float?
+  achievements    String?        // JSON array
+  freeCredits     Boolean        @default(false) // if earned for free
+  platform        String?        // Coursera, edX, Sophia, etc.
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+}
+
+model Achievement {
+  id            String         @id @default(cuid())
+  profileId     String
+  profile       ResumeProfile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  title         String
+  description   String
+  date          DateTime
+  category      String         // award, publication, certification, project
+  organization  String?
+  url           String?
+  addedToResume Boolean        @default(false)
+  createdAt     DateTime       @default(now())
+}
+
+model ResumeProject {
+  id            String         @id @default(cuid())
+  profileId     String
+  profile       ResumeProfile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  name          String
+  description   String
+  role          String?
+  startDate     DateTime?
+  endDate       DateTime?
+  current       Boolean        @default(false)
+  url           String?
+  github        String?
+  technologies  String?        // JSON array
+  achievements  String?        // JSON array of outcomes
+  addedToResume Boolean        @default(true)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Certification {
+  id              String         @id @default(cuid())
+  profileId       String
+  profile         ResumeProfile  @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  name            String
+  issuer          String
+  issueDate       DateTime
+  expiryDate      DateTime?
+  credentialId    String?
+  credentialUrl   String?
+  free            Boolean        @default(false)
+  platform        String?        // Coursera, LinkedIn Learning, Google, etc.
+  skills          String?        // JSON array
+  addedToResume   Boolean        @default(true)
+  createdAt       DateTime       @default(now())
+}
+
+// ============================================
+// FREE EDUCATION & LEARNING OPPORTUNITIES
+// ============================================
+
+model LearningPath {
+  id              String              @id @default(cuid())
+  name            String
+  description     String?
+  goal            String              // degree, skill, career change, etc.
+  category        String              // technology, arts, business, health, etc.
+  targetDate      DateTime?
+  status          String              @default("active") // active, completed, paused
+  progress        Int                 @default(0) // percentage
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  courses         Course[]
+  certificates    Certificate[]
+}
+
+model Course {
+  id              String         @id @default(cuid())
+  pathId          String?
+  path            LearningPath?  @relation(fields: [pathId], references: [id], onDelete: SetNull)
+  name            String
+  provider        String         // Coursera, edX, Khan Academy, YouTube, Skillshare, etc.
+  url             String
+  free            Boolean        @default(true)
+  cost            Float?
+  credits         Int?           // college credits earned
+  certificateAvailable Boolean   @default(false)
+  category        String         // technical, creative, language, history, etc.
+  difficulty      String         // beginner, intermediate, advanced
+  estimatedHours  Int?
+  startDate       DateTime?
+  endDate         DateTime?
+  status          String         @default("not started") // not started, in progress, completed
+  progress        Int            @default(0)
+  notes           String?
+  rating          Int?           // 1-5 stars
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  lessons         Lesson[]
+}
+
+model Lesson {
+  id              String         @id @default(cuid())
+  courseId        String
+  course          Course         @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title           String
+  description     String?
+  url             String?
+  duration        Int?           // minutes
+  completed       Boolean        @default(false)
+  notes           String?
+  order           Int            @default(0)
+  completedAt     DateTime?
+  createdAt       DateTime       @default(now())
+}
+
+model Certificate {
+  id              String         @id @default(cuid())
+  pathId          String?
+  path            LearningPath?  @relation(fields: [pathId], references: [id], onDelete: SetNull)
+  name            String
+  issuer          String
+  issueDate       DateTime
+  credentialUrl   String?
+  credentialId    String?
+  free            Boolean        @default(true)
+  platform        String
+  skills          String?        // JSON array
+  category        String
+  addedToResume   Boolean        @default(false)
+  createdAt       DateTime       @default(now())
+}
+
+// ============================================
+// LANGUAGE LEARNING
+// ============================================
+
+model Language {
+  id              String              @id @default(cuid())
+  name            String
+  nativeScript    String?             // alphabet/writing system
+  proficiency     String              @default("beginner") // beginner, elementary, intermediate, advanced, fluent, native
+  targetLevel     String?
+  dailyGoal       Int                 @default(15) // minutes per day
+  motivation      String?
+  priority        Int                 @default(1)
+  status          String              @default("active")
+  startDate       DateTime            @default(now())
+  createdAt       DateTime            @default(now())
+  updatedAt       DateTime            @updatedAt
+  resources       LanguageResource[]
+  sessions        LanguageSession[]
+  vocabulary      VocabularyWord[]
+}
+
+model LanguageResource {
+  id              String         @id @default(cuid())
+  languageId      String
+  language        Language       @relation(fields: [languageId], references: [id], onDelete: Cascade)
+  name            String
+  type            String         // app, website, book, podcast, video, tutor
+  url             String?
+  free            Boolean        @default(true)
+  cost            Float?
+  rating          Int?           // 1-5 stars
+  notes           String?
+  createdAt       DateTime       @default(now())
+}
+
+model LanguageSession {
+  id              String         @id @default(cuid())
+  languageId      String
+  language        Language       @relation(fields: [languageId], references: [id], onDelete: Cascade)
+  date            DateTime       @default(now())
+  duration        Int            // minutes
+  activity        String         // lesson, practice, conversation, media, etc.
+  notes           String?
+  newWords        Int            @default(0)
+  energyLevel     Int?
+  createdAt       DateTime       @default(now())
+}
+
+model VocabularyWord {
+  id              String         @id @default(cuid())
+  languageId      String
+  language        Language       @relation(fields: [languageId], references: [id], onDelete: Cascade)
+  word            String
+  translation     String
+  pronunciation   String?
+  partOfSpeech    String?
+  example         String?
+  level           String         // A1, A2, B1, B2, C1, C2
+  mastered        Boolean        @default(false)
+  lastReviewed    DateTime?
+  reviewCount     Int            @default(0)
+  createdAt       DateTime       @default(now())
+}
+
+// ============================================
+// PASSIVE INCOME IDEAS & TRACKING
+// ============================================
+
+model PassiveIncome {
+  id              String              @id @default(cuid())
+  name            String
+  category        String              // content creation, digital products, affiliate, investment, etc.
+  description     String
+  status          String              @default("idea") // idea, researching, building, launched, earning, paused, stopped
+  startDate       DateTime?
+  initialInvestment Float            @default(0)
+  monthlyIncome   Float              @default(0)
+  totalRevenue    Float              @default(0)
+  platform        String?            // OnlyFans, Patreon, YouTube, Etsy, etc.
+  url             String?
+  maintenanceHours Int?              // hours per month to maintain
+  energyCost      Int?               // spoons required (1-10)
+  notes           String?
+  nextSteps       String?            // JSON array of action items
+  priority        Int                @default(1)
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  transactions    IncomeTransaction[]
+}
+
+model IncomeTransaction {
+  id              String         @id @default(cuid())
+  incomeId        String
+  income          PassiveIncome  @relation(fields: [incomeId], references: [id], onDelete: Cascade)
+  amount          Float
+  date            DateTime       @default(now())
+  type            String         // revenue, expense, withdrawal
+  platform        String?
+  description     String?
+  createdAt       DateTime       @default(now())
+}
+
+// ============================================
+// AI LEARNING HUB (Comprehensive Teaching System)
+// ============================================
+
+model AILearningTopic {
+  id              String         @id @default(cuid())
+  name            String
+  category        String         // history, art, drawing, painting, sewing, pop-culture, music, science, etc.
+  subcategory     String?
+  description     String?
+  difficulty      String         @default("beginner")
+  learningStyle   String?        // visual, audio, reading, kinesthetic, mixed
+  status          String         @default("want to learn") // want to learn, learning, mastered
+  priority        Int            @default(1)
+  startDate       DateTime?
+  targetDate      DateTime?
+  progress        Int            @default(0)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  lessons         AILesson[]
+  notes           AIStudyNote[]
+  quizzes         AIQuiz[]
+}
+
+model AILesson {
+  id              String            @id @default(cuid())
+  topicId         String
+  topic           AILearningTopic   @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  title           String
+  content         String            // AI-generated lesson content
+  mediaUrls       String?           // JSON array of reference images, videos
+  estimatedTime   Int?              // minutes
+  completed       Boolean           @default(false)
+  completedAt     DateTime?
+  rating          Int?              // how helpful 1-5
+  order           Int               @default(0)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+}
+
+model AIStudyNote {
+  id              String            @id @default(cuid())
+  topicId         String
+  topic           AILearningTopic   @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  title           String?
+  content         String
+  tags            String?           // JSON array
+  favorite        Boolean           @default(false)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+}
+
+model AIQuiz {
+  id              String            @id @default(cuid())
+  topicId         String
+  topic           AILearningTopic   @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  questions       String            // JSON array of questions with answers
+  score           Int?
+  totalQuestions  Int
+  passed          Boolean           @default(false)
+  takenAt         DateTime          @default(now())
 }

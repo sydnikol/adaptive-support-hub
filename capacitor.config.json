@@ -1,0 +1,68 @@
+{
+  "name": "adaptive-support-hub",
+  "displayName": "Kol's Hub",
+  "version": "1.0.0",
+  "description": "Personal adaptive system for energy, community, and creativity",
+  "author": "Kol",
+  "license": "MIT",
+  "appId": "com.kolshub.app",
+  "appName": "KolsHub",
+  "webDir": "public",
+  "server": {
+    "url": "http://localhost:3000",
+    "cleartext": true
+  },
+  "ios": {
+    "contentInset": "always",
+    "scheme": "Kol's Hub",
+    "backgroundColor": "#1a0a1e",
+    "preferredContentMode": "mobile"
+  },
+  "android": {
+    "buildOptions": {
+      "keystorePath": "android/keystore.jks",
+      "keystoreAlias": "kolshub"
+    },
+    "backgroundColor": "#1a0a1e",
+    "allowMixedContent": true,
+    "captureInput": true
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 2000,
+      "backgroundColor": "#1a0a1e",
+      "androidSplashResourceName": "splash",
+      "iosSplashResourceName": "Default",
+      "showSpinner": true,
+      "spinnerColor": "#8b5cf6"
+    },
+    "StatusBar": {
+      "style": "dark",
+      "backgroundColor": "#1a0a1e"
+    },
+    "Keyboard": {
+      "resize": "body",
+      "style": "dark"
+    },
+    "App": {
+      "backgroundColor": "#1a0a1e"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon_config_sample",
+      "iconColor": "#8b5cf6"
+    },
+    "PushNotifications": {
+      "presentationOptions": ["badge", "sound", "alert"]
+    },
+    "Haptics": {},
+    "Camera": {
+      "iosCameraPermissionType": "NSCameraUsageDescription",
+      "iosPhotoLibraryPermissionType": "NSPhotoLibraryUsageDescription"
+    },
+    "Storage": {},
+    "Filesystem": {},
+    "Network": {},
+    "Device": {},
+    "Biometric": {}
+  }
+}

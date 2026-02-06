@@ -6,11 +6,10 @@
   "author": "Kol",
   "license": "MIT",
   "appId": "com.kolshub.app",
-  "appName": "KolsHub",
+  "appName": "Kols Hub",
   "webDir": "public",
   "server": {
-    "url": "http://localhost:3000",
-    "cleartext": true
+    "androidScheme": "https"
   },
   "ios": {
     "contentInset": "always",
@@ -52,7 +51,11 @@
       "iconColor": "#8b5cf6"
     },
     "PushNotifications": {
-      "presentationOptions": ["badge", "sound", "alert"]
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "alert"
+      ]
     },
     "Haptics": {},
     "Camera": {

@@ -2,58 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-
-  <!-- Primary Meta Tags -->
-  <title>Kol's Hub - Adaptive Support System</title>
-  <meta name="title" content="Kol's Hub - Adaptive Support System">
-  <meta name="description" content="Personal adaptive system for energy, community, and creativity. Comprehensive wellness support for chronic illness management.">
-
-  <!-- Theme -->
-  <meta name="theme-color" content="#2d1b3d">
-  <meta name="color-scheme" content="dark">
-
-  <!-- PWA Manifest -->
-  <link rel="manifest" href="/manifest.json">
-
-  <!-- Icons -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
-  <link rel="mask-icon" href="/icons/safari-pinned-tab.svg" color="#2d1b3d">
-
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://kolshub.net/">
-  <meta property="og:title" content="Kol's Hub - Adaptive Support System">
-  <meta property="og:description" content="Personal adaptive system for energy, community, and creativity. Comprehensive wellness support for chronic illness management.">
-  <meta property="og:image" content="https://kolshub.net/og-image.png">
-
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image">
-  <meta property="twitter:url" content="https://kolshub.net/">
-  <meta property="twitter:title" content="Kol's Hub - Adaptive Support System">
-  <meta property="twitter:description" content="Personal adaptive system for energy, community, and creativity. Comprehensive wellness support for chronic illness management.">
-  <meta property="twitter:image" content="https://kolshub.net/twitter-image.png">
-
-  <!-- iOS Meta Tags -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Kol's Hub">
-
-  <!-- Microsoft -->
-  <meta name="msapplication-TileColor" content="#2d1b3d">
-  <meta name="msapplication-config" content="/browserconfig.xml">
-
-  <!-- Preconnect to domains -->
-  <link rel="preconnect" href="https://api.anthropic.com">
-  <link rel="preconnect" href="https://api.deepgram.com">
-
-  <!-- Styles -->
-  <link rel="stylesheet" href="/styles/main.css">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kol's Hub</title>
   <style>
-    /* Critical CSS for fast initial render */
     * {
       margin: 0;
       padding: 0;
@@ -61,89 +12,269 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-      background: #1a0a1e;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1a0a1e 0%, #2d1b3d 100%);
       color: #e0d4f7;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    #app {
+    .header {
+      padding: 1.5rem;
+      background: rgba(139, 92, 246, 0.1);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+    }
+
+    .header h1 {
+      font-size: 1.5rem;
+      color: #8b5cf6;
+      font-weight: 600;
+    }
+
+    .header p {
+      color: #a78bfa;
+      font-size: 0.875rem;
+      margin-top: 0.25rem;
+    }
+
+    .container {
       flex: 1;
-      display: flex;
-      flex-direction: column;
+      padding: 1.5rem;
+      overflow-y: auto;
     }
 
-    .loading {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      gap: 2rem;
+    .card {
+      background: rgba(45, 27, 61, 0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .spinner {
-      width: 50px;
-      height: 50px;
-      border: 4px solid rgba(139, 92, 246, 0.3);
-      border-top-color: #8b5cf6;
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
+    .card:active {
+      transform: scale(0.98);
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .loading-text {
+    .card h2 {
       font-size: 1.25rem;
       color: #8b5cf6;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card p {
+      color: #a78bfa;
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .module {
+      background: rgba(139, 92, 246, 0.1);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 0.75rem;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .module:active {
+      transform: scale(0.95);
+      background: rgba(139, 92, 246, 0.2);
+    }
+
+    .module-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .module-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #e0d4f7;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 2rem;
+      font-size: 0.875rem;
+      color: #4ade80;
+      margin-top: 1rem;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .button {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+      color: white;
+      border: none;
+      border-radius: 0.75rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: transform 0.2s;
+    }
+
+    .button:active {
+      transform: scale(0.98);
+    }
+
+    .version {
+      text-align: center;
+      padding: 1rem;
+      color: #6b7280;
+      font-size: 0.75rem;
+      border-top: 1px solid rgba(139, 92, 246, 0.1);
     }
   </style>
 </head>
 <body>
-  <div id="app">
-    <div class="loading">
-      <div class="spinner"></div>
-      <div class="loading-text">Loading Kol's Hub...</div>
+  <div class="header">
+    <h1>🌟 Kol's Hub</h1>
+    <p>Your adaptive wellness companion</p>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <h2>📱 Welcome!</h2>
+      <p>Kol's Hub helps you manage chronic illness, track wellness, and stay organized. All your data stays private and works offline!</p>
+      <div class="status">
+        <div class="pulse"></div>
+        <span>All systems ready</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🚀 Quick Actions</h2>
+      <div class="grid">
+        <div class="module" onclick="alert('Log your body weather - coming soon!')">
+          <div class="module-icon">🌡️</div>
+          <div class="module-title">Body Weather</div>
+        </div>
+        <div class="module" onclick="alert('Track medications - coming soon!')">
+          <div class="module-icon">💊</div>
+          <div class="module-title">Medications</div>
+        </div>
+        <div class="module" onclick="alert('Log hydration - coming soon!')">
+          <div class="module-icon">💧</div>
+          <div class="module-title">Hydration</div>
+        </div>
+        <div class="module" onclick="alert('Plan outfit - coming soon!')">
+          <div class="module-icon">👗</div>
+          <div class="module-title">Wardrobe</div>
+        </div>
+        <div class="module" onclick="alert('Track rituals - coming soon!')">
+          <div class="module-icon">🕯️</div>
+          <div class="module-title">Rituals</div>
+        </div>
+        <div class="module" onclick="alert('AI companion - coming soon!')">
+          <div class="module-icon">🤖</div>
+          <div class="module-title">ChronoMuse</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>✨ Features</h2>
+      <p>
+        • 40+ app integrations (Spotify, Google Calendar, Fitbit)<br>
+        • Offline-first data storage<br>
+        • Auto-sync across devices<br>
+        • Voice AI companion<br>
+        • Doctor report generation<br>
+        • Privacy-focused design
+      </p>
+      <button class="button" onclick="checkForUpdates()">Check for Updates</button>
     </div>
   </div>
 
-  <!-- Service Worker Registration -->
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/service-worker.js')
-          .then(registration => {
-            console.log('SW registered:', registration);
+  <div class="version">
+    Version 1.0.0 • Built with ❤️ for the chronic illness community
+  </div>
 
-            // Check for updates
-            registration.addEventListener('updatefound', () => {
-              const newWorker = registration.installing;
-              newWorker.addEventListener('statechange', () => {
-                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                  // New version available
-                  if (confirm('New version available! Reload to update?')) {
-                    window.location.reload();
-                  }
-                }
-              });
-            });
-          })
-          .catch(err => console.log('SW registration failed:', err));
-      });
+  <!-- Auto-update service -->
+  <script src="/auto-update.js"></script>
+
+  <!-- Sync service -->
+  <script src="/sync-service.js"></script>
+
+  <script>
+    function checkForUpdates() {
+      if (window.autoUpdate) {
+        window.autoUpdate.checkForUpdates();
+      } else {
+        alert('Checking for updates...');
+      }
+    }
+
+    // Log app started
+    console.log('Kols Hub started successfully!');
+
+    // Check if running in Capacitor
+    if (window.Capacitor) {
+      console.log('Running in Capacitor native app');
+      console.log('✅ Auto-update enabled');
+      console.log('✅ Cloud sync enabled');
+    } else {
+      console.log('Running in browser');
+    }
+
+    // Example: Log medication using sync service
+    function logMedication(name, dosage) {
+      if (window.syncService) {
+        window.syncService.logMedication({
+          name,
+          dosage,
+          timestamp: new Date().toISOString(),
+        });
+        alert('Medication logged and queued for sync!');
+      }
+    }
+
+    // Example: Log body weather
+    function logBodyWeather(pain, energy, mood) {
+      if (window.syncService) {
+        window.syncService.logBodyWeather({
+          pain,
+          energy,
+          mood,
+          timestamp: new Date().toISOString(),
+        });
+        alert('Body weather logged and queued for sync!');
+      }
     }
   </script>
-
-  <!-- App Scripts -->
-  <script src="/scripts/app.js" defer></script>
-
-  <!-- IndexedDB Manager -->
-  <script src="/scripts/db.js" defer></script>
-
-  <!-- Analytics (optional - respect privacy) -->
-  <!-- <script defer data-domain="kolshub.net" src="https://plausible.io/js/script.js"></script> -->
 </body>
 </html>

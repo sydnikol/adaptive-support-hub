@@ -38,6 +38,51 @@ A comprehensive personal wellness and adaptive support system designed for manag
 - **Music Streaming**: Mood-based playlists and automation
 - **Media Automation**: Time and event-triggered playback
 
+### App Integrations (40+ Supported Apps)
+**Music & Media:**
+- **Spotify**: Auto-create mood playlists, play/pause control, recommendations
+- **Apple Music**: Library sync, playlist creation
+- **YouTube Music**: Video streaming, music playlists
+
+**Health & Fitness:**
+- **Fitbit**: Steps, heart rate, sleep data, activity logs
+- **Apple Health/HealthKit**: Comprehensive health data, vitals, medications
+- **Google Fit**: Activity tracking, heart rate, step counter
+- **MyFitnessPal**: Calorie tracking, nutrition data
+- **WaterMinder**: Hydration tracking with reminders
+
+**Productivity:**
+- **Google Calendar**: Auto-create medication reminders, appointment scheduling
+- **Todoist**: Task management, chore tracking
+- **Notion**: Note sync, database integration, handbooks
+- **Evernote**: Note taking, document storage
+
+**Wellness:**
+- **Calm**: Meditation sessions, sleep stories, breathwork
+- **Headspace**: Guided meditation, mindfulness
+- **Insight Timer**: Meditation timer, guided sessions
+
+**Healthcare:**
+- **Teladoc**: Virtual doctor visits, prescriptions
+- **Doctor On Demand**: Video appointments, urgent care
+- **CVS/Walgreens**: Prescription refills, delivery, reminders
+
+**Transportation:**
+- **Uber/Lyft**: Medical appointment rides, accessibility options
+
+**Shopping:**
+- **Amazon**: Medication reorder, pantry restocking
+- **Instacart**: Grocery delivery, list sync
+
+**Communication:**
+- **Discord/Slack**: Community features, notifications
+- **WhatsApp**: Emergency contact alerts
+
+**Other:**
+- **Weather.com**: Outfit suggestions, POTS alerts, barometric pressure
+- **Sleep Cycle**: Sleep tracking, smart alarms
+- **Clue/Flo**: Period tracking, symptom logging
+
 ### Technical Features
 - **Wearable Integration**: Fitbit and Apple Watch/HealthKit support
 - **Health Portal Sync**: myUHealth and FHIR-compliant portals

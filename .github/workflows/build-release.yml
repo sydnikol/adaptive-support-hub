@@ -43,7 +43,6 @@ jobs:
   # Build PWA
   build-pwa:
     runs-on: ubuntu-latest
-    needs: build-backend
     steps:
       - uses: actions/checkout@v4
 
@@ -51,12 +50,15 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '18'
+          cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --legacy-peer-deps
 
-      - name: Build PWA
-        run: npm run build:pwa
+      - name: Prepare PWA (web assets already in public/)
+        run: |
+          echo "PWA assets already prepared in public/ folder"
+          ls -la public/
 
       - name: Upload PWA artifact
         uses: actions/upload-artifact@v4
@@ -109,7 +111,6 @@ jobs:
   # Build Android APK
   build-android:
     runs-on: ubuntu-latest
-    needs: build-backend
     steps:
       - uses: actions/checkout@v4
 
@@ -117,6 +118,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '18'
+          cache: 'npm'
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -128,30 +130,24 @@ jobs:
         uses: android-actions/setup-android@v3
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --legacy-peer-deps
 
-      - name: Install Capacitor
-        run: npm install -g @capacitor/cli
-
-      - name: Build web assets
-        run: npm run build
-
-      - name: Sync Capacitor
+      - name: Sync Capacitor (web assets already in public/)
         run: npx cap sync android
 
-      - name: Build Android APK
+      - name: Grant execute permission for gradlew
+        run: chmod +x android/gradlew
+
+      - name: Build Android Debug APK
         run: |
           cd android
-          ./gradlew assembleRelease
-        env:
-          ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: android-apk
-          path: android/app/build/outputs/apk/release/
+          name: kolshub-android-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
 
   # Build iOS app
   build-ios:
@@ -224,8 +220,10 @@ jobs:
   # Create GitHub Release
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [build-electron, build-android, build-ios, build-pwa]
+    needs: [build-android, build-pwa]
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -234,13 +232,45 @@ jobs:
         with:
           path: release-artifacts/
 
+      - name: List artifacts
+        run: |
+          echo "Downloaded artifacts:"
+          find release-artifacts -type f
+
+      - name: Rename APK for release
+        run: |
+          mkdir -p release-files
+          cp release-artifacts/kolshub-android-apk/app-debug.apk release-files/kolshub-${{ github.ref_name }}.apk
+
       - name: Create Release
         uses: softprops/action-gh-release@v1
         with:
-          files: release-artifacts/**/*
+          files: |
+            release-files/kolshub-${{ github.ref_name }}.apk
+            release-artifacts/pwa-build/**/*
           generate_release_notes: true
           draft: false
           prerelease: false
+          body: |
+            ## 📱 Kol's Hub - Mobile Release
+
+            ### Android Installation
+            1. Download `kolshub-${{ github.ref_name }}.apk` below
+            2. Open the file on your Android phone
+            3. Enable "Install from Unknown Sources" if prompted
+            4. Install the app
+
+            ### Features
+            - ✅ Auto-update system (checks every 6 hours)
+            - ✅ Cloud sync (syncs every 15 minutes)
+            - ✅ Offline support with IndexedDB
+            - ✅ Health tracking, medications, hydration
+            - ✅ Wardrobe comfort engine
+            - ✅ Body weather tracking
+            - ✅ Daily rituals and routines
+
+            ### What's New
+            See release notes below for details.
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

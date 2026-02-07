@@ -2,7 +2,9 @@ name: Build and Release All Platforms
 
 on:
   push:
-    branches: [ main ]
+    branches:
+      - main
+      - 'claude/**'
     tags:
       - 'v*'
   pull_request:

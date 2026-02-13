@@ -2,6 +2,66 @@
 
 A comprehensive personal wellness and adaptive support system designed for managing chronic conditions, daily life, creativity, and community connection.
 
+## 📥 Download Kol's Hub
+
+**Website:** [kolshub.net](https://kolshub.net)
+**Download Page:** [kolshub.net/download](https://kolshub.net/download)
+
+### Available Platforms
+
+| Platform | Download Link | Status |
+|----------|--------------|--------|
+| 🤖 **Android** | [Download APK](https://github.com/sydnikol/adaptive-support-hub/releases/latest) | ✅ Auto-update enabled |
+| 🪟 **Windows** | [Download .exe](https://github.com/sydnikol/adaptive-support-hub/releases/latest) | ✅ Installer available |
+| 🍎 **macOS** | [Download .dmg](https://github.com/sydnikol/adaptive-support-hub/releases/latest) | ✅ Universal binary |
+| 🐧 **Linux** | [Download .AppImage](https://github.com/sydnikol/adaptive-support-hub/releases/latest) | ✅ .deb & .rpm too |
+| 🌐 **Web App** | [Launch PWA](https://kolshub.net) | ✅ Offline support |
+| 🐳 **Docker** | `docker pull kolshub/app:latest` | ✅ Self-hosted |
+
+### Quick Install
+
+**Android:**
+```bash
+# Download APK from GitHub Releases
+# Enable "Install from Unknown Sources"
+# Install and open - auto-updates enabled!
+```
+
+**Windows:**
+```bash
+# Download the .exe installer
+# Run installer and follow prompts
+```
+
+**macOS:**
+```bash
+# Download the .dmg file
+# Drag to Applications folder
+```
+
+**Linux:**
+```bash
+# AppImage (no install needed)
+chmod +x Kols-Hub-*.AppImage
+./Kols-Hub-*.AppImage
+
+# Or install .deb package
+sudo dpkg -i kols-hub_*.deb
+```
+
+**Web PWA:**
+```
+Visit https://kolshub.net
+Click "Install" in your browser
+Works offline!
+```
+
+**Docker:**
+```bash
+docker pull kolshub/app:latest
+docker run -p 3000:3000 kolshub/app:latest
+```
+
 ## 🌟 Features
 
 ### Health & Wellness

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Kol's Hub - Adaptive Wellness System</title>
+    <meta name="description" content="Download Kol's Hub for Android, Windows, macOS, Linux, or use the web app. Free and open source adaptive wellness system for chronic illness management.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 3em;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            font-size: 1.2em;
+            color: #b0b0b0;
+            margin-bottom: 20px;
+        }
+
+        .version {
+            display: inline-block;
+            background: #2a2a4a;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #a855f7;
+        }
+
+        .platforms {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .platform-card {
+            background: #222240;
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid #333355;
+            transition: all 0.3s ease;
+        }
+
+        .platform-card:hover {
+            transform: translateY(-4px);
+            border-color: #a855f7;
+            box-shadow: 0 8px 24px rgba(168, 85, 247, 0.2);
+        }
+
+        .platform-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .platform-icon {
+            font-size: 2.5em;
+            margin-right: 16px;
+        }
+
+        .platform-title {
+            font-size: 1.5em;
+            color: #fff;
+        }
+
+        .platform-subtitle {
+            color: #888;
+            font-size: 0.9em;
+            margin-top: 4px;
+        }
+
+        .features {
+            list-style: none;
+            margin: 16px 0;
+        }
+
+        .features li {
+            padding: 6px 0;
+            color: #b0b0b0;
+            font-size: 0.95em;
+        }
+
+        .features li::before {
+            content: "✅ ";
+            margin-right: 8px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            margin-top: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 16px rgba(168, 85, 247, 0.4);
+        }
+
+        .secondary-btn {
+            background: #333355;
+            margin-top: 8px;
+            font-size: 0.9em;
+        }
+
+        .requirements {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #333;
+        }
+
+        .info-section {
+            background: #222240;
+            border-radius: 12px;
+            padding: 32px;
+            margin-top: 40px;
+            border: 1px solid #333355;
+        }
+
+        .info-section h2 {
+            color: #a855f7;
+            margin-bottom: 16px;
+            font-size: 1.8em;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .info-card {
+            background: #1a1a2e;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .info-card h3 {
+            color: #ec4899;
+            margin-bottom: 12px;
+        }
+
+        .info-card p {
+            color: #b0b0b0;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            margin-top: 60px;
+        }
+
+        .cta {
+            background: linear-gradient(135deg, #2a2a4a, #1a1a2e);
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 40px 0;
+            border: 1px solid #a855f7;
+        }
+
+        .cta h2 {
+            color: #fff;
+            font-size: 2em;
+            margin-bottom: 16px;
+        }
+
+        .cta p {
+            color: #b0b0b0;
+            font-size: 1.1em;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .platforms {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📥 Download Kol's Hub</h1>
+            <p class="tagline">Your Personal Adaptive Wellness System</p>
+            <span class="version">Latest: v1.0.0 • February 2025</span>
+        </header>
+
+        <div class="platforms">
+            <!-- Android -->
+            <div class="platform-card">
+                <div class="platform-header">
+                    <div class="platform-icon">🤖</div>
+                    <div>
+                        <div class="platform-title">Android</div>
+                        <div class="platform-subtitle">Mobile App</div>
+                    </div>
+                </div>
+                <ul class="features">
+                    <li>Auto-update every 6 hours</li>
+                    <li>Cloud sync every 15 minutes</li>
+                    <li>Offline support</li>
+                    <li>Material You design</li>
+                    <li>Push notifications</li>
+                </ul>
+                <a href="https://github.com/sydnikol/adaptive-support-hub/releases/latest" class="download-btn">
+                    Download APK
+                </a>
+                <div class="requirements">Android 7.0+ required</div>
+            </div>
+
+            <!-- Windows -->
+            <div class="platform-card">
+                <div class="platform-header">
+                    <div class="platform-icon">🪟</div>
+                    <div>
+                        <div class="platform-title">Windows</div>
+                        <div class="platform-subtitle">Desktop App</div>
+                    </div>
+                </div>
+                <ul class="features">
+                    <li>Native installer</li>
+                    <li>System tray integration</li>
+                    <li>Auto-updates</li>
+                    <li>Desktop notifications</li>
+                    <li>Keyboard shortcuts</li>
+                </ul>
+                <a href="https://github.com/sydnikol/adaptive-support-hub/releases/latest" class="download-btn">
+                    Download EXE
+                </a>
+                <div class="requirements">Windows 10/11 (64-bit)</div>
+            </div>
+
+            <!-- macOS -->
+            <div class="platform-card">
+                <div class="platform-header">
+                    <div class="platform-icon">🍎</div>
+                    <div>
+                        <div class="platform-title">macOS</div>
+                        <div class="platform-subtitle">Desktop App</div>
+                    </div>
+                </div>
+                <ul class="features">
+                    <li>Universal binary (Intel + M1/M2)</li>
+                    <li>HealthKit integration</li>
+                    <li>Menu bar support</li>
+                    <li>Native notifications</li>
+                    <li>Dark mode</li>
+                </ul>
+                <a href="https://github.com/sydnikol/adaptive-support-hub/releases/latest" class="download-btn">
+                    Download DMG
+                </a>
+                <a href="https://github.com/sydnikol/adaptive-support-hub/releases/latest" class="download-btn secondary-btn">
+                    Download ZIP
+                </a>
+                <div class="requirements">macOS 11 Big Sur or later</div>
+            </div>
+
+            <!-- Linux -->
+            <div class="platform-card">
+                <div class="platform-header">
+                    <div class="platform-icon">🐧</div>
+                    <div>
+                        <div class="platform-title">Linux</div>
+                        <div class="platform-subtitle">Desktop App</div>
+                    </div>
+                </div>
+                <ul class="features">
+                    <li>AppImage (universal)</li>
+                    <li>.deb & .rpm packages</li>
+                    <li>System tray support</li>
+                    <li>Desktop integration</li>
+                    <li>No dependencies</li>
+                </ul>
+                <a href="https://github.com/sydnikol/adaptive-support-hub/releases/latest" class="download-btn">
+                    Download AppImage
+                </a>
+                <a href="https://github.com/sydnikol/adaptive-support-hub/releases/latest" class="download-btn secondary-btn">
+                    Download DEB/RPM
+                </a>
+                <div class="requirements">Ubuntu 20.04+, Fedora 35+</div>
+            </div>
+
+            <!-- Web PWA -->
+            <div class="platform-card">
+                <div class="platform-header">
+                    <div class="platform-icon">🌐</div>
+                    <div>
+                        <div class="platform-title">Web App</div>
+                        <div class="platform-subtitle">Progressive Web App</div>
+                    </div>
+                </div>
+                <ul class="features">
+                    <li>Works in any browser</li>
+                    <li>Install as app</li>
+                    <li>Offline support</li>
+                    <li>Auto-updates</li>
+                    <li>No download needed</li>
+                </ul>
+                <a href="https://kolshub.net" class="download-btn">
+                    Launch Web App
+                </a>
+                <a href="https://github.com/sydnikol/adaptive-support-hub/releases/latest" class="download-btn secondary-btn">
+                    Download PWA ZIP
+                </a>
+                <div class="requirements">Chrome 90+, Safari 14+, Firefox 88+</div>
+            </div>
+
+            <!-- Docker -->
+            <div class="platform-card">
+                <div class="platform-header">
+                    <div class="platform-icon">🐳</div>
+                    <div>
+                        <div class="platform-title">Docker</div>
+                        <div class="platform-subtitle">Self-Hosted</div>
+                    </div>
+                </div>
+                <ul class="features">
+                    <li>Complete server setup</li>
+                    <li>MongoDB included</li>
+                    <li>Environment config</li>
+                    <li>Easy updates</li>
+                    <li>Full control</li>
+                </ul>
+                <a href="https://github.com/sydnikol/adaptive-support-hub" class="download-btn">
+                    View Instructions
+                </a>
+                <div class="requirements">Docker 20.10+, Docker Compose 2.0+</div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta">
+            <h2>🎉 New to Kol's Hub?</h2>
+            <p>Start managing your chronic conditions, wellness, and daily life with AI-powered support</p>
+            <a href="https://kolshub.net" class="download-btn" style="max-width: 300px; margin: 0 auto;">
+                Try Web App Now
+            </a>
+        </div>
+
+        <!-- Info Section -->
+        <div class="info-section">
+            <h2>✨ What's Included</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>💊 Health Management</h3>
+                    <p>Track conditions, medications, vitals, hydration, and sodium intake with smart alerts and adherence monitoring.</p>
+                </div>
+                <div class="info-card">
+                    <h3>👗 Wardrobe Comfort</h3>
+                    <p>Sensory-safe clothing tracker with AI outfit suggestions based on pain levels, energy, and weather.</p>
+                </div>
+                <div class="info-card">
+                    <h3>🗓️ Daily Life</h3>
+                    <p>Manage rituals, chores, pet care, body weather tracking, and communication scripts for medical advocacy.</p>
+                </div>
+                <div class="info-card">
+                    <h3>🤖 AI Companion</h3>
+                    <p>ChronoMuse provides voice interaction, personalized insights, and contextual support in 6 languages.</p>
+                </div>
+                <div class="info-card">
+                    <h3>🔗 40+ Integrations</h3>
+                    <p>Connect Spotify, Fitbit, Google Calendar, Apple Health, and more for seamless data sync.</p>
+                </div>
+                <div class="info-card">
+                    <h3>🔐 Privacy First</h3>
+                    <p>Local-first storage, encrypted cloud sync, zero tracking, open source code you can verify.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Installation Help -->
+        <div class="info-section">
+            <h2>🆘 Need Help Installing?</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>📱 Android</h3>
+                    <p>Enable "Install from Unknown Sources" in Settings → Security. Download APK and tap to install.</p>
+                </div>
+                <div class="info-card">
+                    <h3>🪟 Windows</h3>
+                    <p>If SmartScreen blocks: Click "More info" → "Run anyway". App is safe, just not signed.</p>
+                </div>
+                <div class="info-card">
+                    <h3>🍎 macOS</h3>
+                    <p>If blocked: Right-click app → Open, or System Preferences → Security → "Open Anyway".</p>
+                </div>
+                <div class="info-card">
+                    <h3>📚 Full Docs</h3>
+                    <p>Check out <a href="https://github.com/sydnikol/adaptive-support-hub" style="color: #a855f7;">GitHub</a> for complete documentation and troubleshooting.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Built with 💜 for chronic illness warriors, spoonies, and adaptive living</p>
+            <p style="margin-top: 12px;">
+                <a href="https://github.com/sydnikol/adaptive-support-hub" style="color: #a855f7; text-decoration: none;">GitHub</a> •
+                <a href="https://github.com/sydnikol/adaptive-support-hub/issues" style="color: #a855f7; text-decoration: none;">Support</a> •
+                <a href="/" style="color: #a855f7; text-decoration: none;">Home</a>
+            </p>
+            <p style="margin-top: 12px; font-size: 0.85em;">MIT License • Free and Open Source Forever</p>
+        </footer>
+    </div>
+</body>
+</html>

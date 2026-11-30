@@ -1,0 +1,36 @@
+name: Combine Verification
+
+# Verification-only workflow for the KOLHUB combine pass (combine-plan.md section 7).
+# Runs install, build (tsc, which is also the type-check), and tests.
+# It does not deploy anything.
+
+on:
+  push:
+    branches: [combine-verification]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Install, build, test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        # This repo has no package-lock.json, so npm ci is not possible.
+        run: npm install
+
+      - name: Build (tsc - also the type-check)
+        run: npm run build
+
+      - name: Test (jest)
+        if: ${{ !cancelled() }}
+        run: npm test

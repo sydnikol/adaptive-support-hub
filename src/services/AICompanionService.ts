@@ -52,10 +52,14 @@ Be warm, empathetic, and proactive in supporting the user's well-being.`;
         model: 'claude-3-5-sonnet-20241022',
         max_tokens: 1024,
         system: contextualPrompt,
-        messages: history.map((msg) => ({
-          role: msg.role,
-          content: msg.content,
-        })),
+        // The Anthropic API only accepts 'user'/'assistant' in messages;
+        // system content is passed via the top-level `system` param above.
+        messages: history
+          .filter((msg) => msg.role === 'user' || msg.role === 'assistant')
+          .map((msg) => ({
+            role: msg.role as 'user' | 'assistant',
+            content: msg.content,
+          })),
       });
 
       const assistantMessage = response.content[0].type === 'text'

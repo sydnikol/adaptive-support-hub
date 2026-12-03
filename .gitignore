@@ -47,3 +47,8 @@ plugins/
 # User data
 data/
 uploads/
+
+# The bare plugins/ rule above also matches src/plugins/, which hid the
+# PluginManager source from git (why the module was never committed).
+# Keep the hub source directory tracked; runtime plugin drops stay ignored.
+!src/plugins/

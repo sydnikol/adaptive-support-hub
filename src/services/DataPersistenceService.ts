@@ -12,6 +12,8 @@ export class DataPersistenceService {
   // IndexedDB schema definition
   getDBSchema(): any {
     return {
+      name: this.dbName,
+      version: this.version,
       stores: {
         users: { keyPath: 'id', autoIncrement: false },
         wearableData: { keyPath: 'id', autoIncrement: true, indexes: ['userId', 'timestamp'] },
@@ -199,7 +201,7 @@ export default new IndexedDBManager();
     };
   }
 
-  private convertToCSV(data: any): Buffer {
+  private convertToCSV(_data: any): Buffer {
     // Simple CSV conversion
     const csv = [
       'Type,Date,Value,Unit',
@@ -209,7 +211,7 @@ export default new IndexedDBManager();
     return Buffer.from(csv);
   }
 
-  private convertToPDF(data: any): Buffer {
+  private convertToPDF(_data: any): Buffer {
     // In production, use a PDF library like pdfkit
     // For now, return placeholder
     return Buffer.from('PDF content would go here');

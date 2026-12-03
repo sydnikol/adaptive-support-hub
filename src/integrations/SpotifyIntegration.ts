@@ -54,6 +54,36 @@ export class SpotifyIntegration {
     }
   }
 
+  async refreshAccessToken(): Promise<void> {
+    if (!this.refreshToken) {
+      throw new Error('Not authorized');
+    }
+
+    try {
+      const response = await axios.post(
+        'https://accounts.spotify.com/api/token',
+        new URLSearchParams({
+          grant_type: 'refresh_token',
+          refresh_token: this.refreshToken,
+          client_id: this.clientId,
+          client_secret: this.clientSecret,
+        }),
+        {
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        }
+      );
+
+      this.accessToken = response.data.access_token;
+      // Spotify may rotate the refresh token; keep the newest one.
+      if (response.data.refresh_token) {
+        this.refreshToken = response.data.refresh_token;
+      }
+    } catch (error) {
+      console.error('Spotify token refresh failed:', error);
+      throw new Error('Failed to refresh Spotify access token');
+    }
+  }
+
   async getCurrentlyPlaying(): Promise<SpotifyTrack | null> {
     if (!this.accessToken) {
       throw new Error('Not authorized');

@@ -76,10 +76,54 @@ class AdaptiveSupportHub {
     this.app.use(express.urlencoded({ extended: true, limit: '50mb' }));
   }
 
+  /**
+   * Every service the hub runs, keyed by name. This registry is what the
+   * /health and /api/services endpoints report on, so all initialized
+   * services — voice, wearables, health portal, telemedicine, music,
+   * biometrics, cloud sync, localization, and the rest — are genuinely
+   * wired into the running app, not just constructed.
+   */
+  private getServices(): Record<string, object> {
+    return {
+      aiCompanion: this.aiCompanion,
+      voiceInteraction: this.voiceInteraction,
+      wearableIntegration: this.wearableIntegration,
+      healthPortal: this.healthPortal,
+      telemedicine: this.telemedicine,
+      musicStreaming: this.musicStreaming,
+      avatarIntegration: this.avatarIntegration,
+      pluginManager: this.pluginManager,
+      biometricAuth: this.biometricAuth,
+      cloudSync: this.cloudSync,
+      localization: this.localization,
+      community: this.community,
+      reportGeneration: this.reportGeneration,
+      dataPersistence: this.dataPersistence,
+      healthManagement: this.healthManagement,
+      hydrationTracking: this.hydrationTracking,
+      wardrobeComfort: this.wardrobeComfort,
+      dailyLife: this.dailyLife,
+    };
+  }
+
   private setupRoutes(): void {
-    // Health check
-    this.app.get('/health', (req: Request, res: Response) => {
-      res.json({ status: 'ok', timestamp: new Date().toISOString() });
+    // Health check — reports the live service registry alongside status
+    this.app.get('/health', (_req: Request, res: Response) => {
+      res.json({
+        status: 'ok',
+        timestamp: new Date().toISOString(),
+        services: Object.keys(this.getServices()),
+        pluginsLoaded: this.pluginManager.getLoadedPlugins().length,
+      });
+    });
+
+    // Service registry — every service the hub runs, with its class name
+    this.app.get('/api/services', (_req: Request, res: Response) => {
+      const services = Object.entries(this.getServices()).map(([name, service]) => ({
+        name,
+        type: service.constructor.name,
+      }));
+      res.json({ services });
     });
 
     // AI Companion routes

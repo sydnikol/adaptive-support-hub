@@ -18,7 +18,7 @@ export class TelemedicineService {
       // Create Twilio Video room
       const roomName = `session-${userId}-${Date.now()}`;
 
-      const room = await this.createTwilioRoom(roomName);
+      await this.createTwilioRoom(roomName);
 
       const session: TelemedicineSession = {
         id: `session-${Date.now()}`,
@@ -75,8 +75,8 @@ export class TelemedicineService {
     }
 
     // In a real implementation, you would generate a Twilio Access Token
-    // using the Twilio SDK with the appropriate grants
-    const { apiKey, apiSecret, accountSid } = config.telemedicine.twilio;
+    // using the Twilio SDK with the appropriate grants, reading the
+    // apiKey/apiSecret/accountSid from config.telemedicine.twilio.
 
     // Placeholder for token generation
     // Real implementation would use: twilio.jwt.AccessToken

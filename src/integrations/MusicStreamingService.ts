@@ -62,6 +62,13 @@ export class MusicStreamingService {
       );
     }
 
+    if (activityType) {
+      const activity = activityType.toLowerCase();
+      recommendations = recommendations.filter(
+        (track) => track.mood?.includes(activity) || track.genre?.includes(activity)
+      );
+    }
+
     if (preferences) {
       // Prioritize user's preferred genres
       recommendations.sort((a, b) => {

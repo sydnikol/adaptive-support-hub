@@ -90,15 +90,17 @@ export class WardrobeComfortService {
     // Filter based on context
     let suitable = userOutfits;
 
-    if (context.weather) {
+    const weather = context.weather;
+    if (weather) {
       suitable = suitable.filter((outfit) =>
-        outfit.weather_suitability?.includes(context.weather)
+        outfit.weather_suitability?.includes(weather)
       );
     }
 
-    if (context.event_type) {
+    const eventType = context.event_type;
+    if (eventType) {
       suitable = suitable.filter((outfit) =>
-        outfit.tags.includes(context.event_type)
+        outfit.tags.includes(eventType)
       );
     }
 

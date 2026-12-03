@@ -121,7 +121,7 @@ Please review with healthcare provider.
   async generatePrintableReport(
     userId: string,
     reportType: 'weekly' | 'monthly' | 'custom',
-    data: any
+    _data: any
   ): Promise<Buffer> {
     // In production, this would use a PDF library like pdfkit
     // For now, generate HTML that can be printed
@@ -158,7 +158,7 @@ Please review with healthcare provider.
     return Buffer.from(html);
   }
 
-  async exportToCSV(userId: string, data: any[]): Promise<string> {
+  async exportToCSV(_userId: string, data: any[]): Promise<string> {
     if (data.length === 0) return '';
 
     // Get headers from first object

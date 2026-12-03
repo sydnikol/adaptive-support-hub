@@ -47,7 +47,7 @@ export class CommunityService {
     return post;
   }
 
-  async getFeed(userId: string, filters?: { tags?: string[]; type?: string }): Promise<CommunityPost[]> {
+  async getFeed(_userId: string, filters?: { tags?: string[]; type?: string }): Promise<CommunityPost[]> {
     let allPosts = Array.from(this.posts.values());
 
     // Apply filters

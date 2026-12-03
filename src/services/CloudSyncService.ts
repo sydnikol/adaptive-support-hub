@@ -105,18 +105,19 @@ export class CloudSyncService {
     provider: 'aws' | 'google' | 'azure'
   ): Promise<void> {
     // In production, implement actual cloud storage uploads
+    const payloadSize = Buffer.byteLength(data, 'utf8');
     switch (provider) {
       case 'aws':
         // Use AWS S3
-        console.log(`Uploading to AWS S3 for user ${userId}`);
+        console.log(`Uploading ${payloadSize} bytes to AWS S3 for user ${userId}`);
         break;
       case 'google':
         // Use Google Cloud Storage
-        console.log(`Uploading to Google Cloud Storage for user ${userId}`);
+        console.log(`Uploading ${payloadSize} bytes to Google Cloud Storage for user ${userId}`);
         break;
       case 'azure':
         // Use Azure Blob Storage
-        console.log(`Uploading to Azure Blob Storage for user ${userId}`);
+        console.log(`Uploading ${payloadSize} bytes to Azure Blob Storage for user ${userId}`);
         break;
     }
   }
@@ -140,6 +141,7 @@ export class CloudSyncService {
     provider: 'aws' | 'google' | 'azure'
   ): Promise<string> {
     // Placeholder for cloud download
+    console.log(`Downloading synced data from ${provider} for user ${userId}`);
     return '';
   }
 
